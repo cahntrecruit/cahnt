@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[CAHNT] CAHNTAPbI — набор в полк War Thunder</title>
+<meta name="description" content="Набор игроков в полк [CAHNT] CAHNTAPbI (War Thunder). Подай заявку — в Discord автоматически откроется тикет.">
+<meta name="theme-color" content="#0b0f14">
+<style>
+:root{
+  --bg:#0b0f14; --bg2:#10161d; --panel:#141b24; --line:#243040; --text:#e6edf3; --muted:#8a98a8;
+  --acc:#c8a24a; --acc2:#7fbf6a; --danger:#ef6a5b; --ok:#5fcf8b; --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--text); background:var(--bg);
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background-image:
+    radial-gradient(900px 500px at 85% -10%, rgba(200,162,74,.14), transparent 60%),
+    radial-gradient(700px 500px at -10% 20%, rgba(127,191,106,.10), transparent 60%),
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:auto,auto,44px 44px,44px 44px;
+  background-attachment:fixed;
+}
+a{color:var(--acc)}
+.wrap{max-width:1040px; margin:0 auto; padding:0 20px}
+.name{text-transform:none!important; font-variant:normal!important; letter-spacing:0}
+
+/* top bar */
+.top{position:sticky; top:0; z-index:10; background:rgba(11,15,20,.8); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+.top .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px; height:58px}
+.brand{display:flex; align-items:center; gap:10px; font-weight:700}
+.tag{font:700 13px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:#14110a; background:var(--acc); padding:5px 8px; border-radius:6px}
+.nav{display:flex; gap:6px; align-items:center}
+.nav a{color:var(--muted); text-decoration:none; padding:8px 12px; border-radius:8px; font-size:14px}
+.nav a:hover{color:var(--text); background:rgba(255,255,255,.05)}
+@media(max-width:640px){.nav a.hide-m{display:none}}
+
+/* buttons */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; cursor:pointer;
+  border:1px solid var(--line); background:var(--panel); color:var(--text);
+  padding:12px 20px; border-radius:10px; font-family:inherit; font-size:15px; font-weight:600; line-height:1; text-decoration:none;
+  transition:transform .15s, border-color .15s, background .15s, opacity .15s;
+}
+.btn:hover{border-color:var(--acc); transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(180deg,#d6b25a,#b88f33); color:#16120a; border-color:transparent}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.65; cursor:not-allowed; transform:none}
+.btn.discord{background:#5865f2; border-color:transparent; color:#fff}
+.btn.discord:hover{filter:brightness(1.1)}
+
+/* hero */
+.hero{padding-top:72px; padding-bottom:40px}
+.badge{display:inline-flex; gap:8px; align-items:center; font:600 13px/1 ui-monospace,Menlo,Consolas,monospace; color:var(--acc);
+  border:1px solid rgba(200,162,74,.4); background:rgba(200,162,74,.08); padding:8px 12px; border-radius:999px}
+.badge i{width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 4px rgba(95,207,139,.18); animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(95,207,139,0)}}
+h1{font-size:clamp(40px,8vw,84px); line-height:1.02; margin:18px 0 12px; font-weight:800;
+  background:linear-gradient(100deg,#fff 20%,var(--acc) 90%); -webkit-background-clip:text; background-clip:text; color:transparent}
+.lead{max-width:640px; color:var(--muted); font-size:clamp(16px,2.2vw,19px); margin:0 0 26px}
+.cta{display:flex; flex-wrap:wrap; gap:12px}
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; margin-top:44px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+.stats div{background:var(--panel); padding:16px 18px}
+.stats b{display:block; font-size:18px}
+.stats span{font-size:13px; color:var(--muted)}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* sections */
+section{padding:44px 0}
+h2{font-size:clamp(24px,4vw,34px); margin:0 0 6px}
+.sub{color:var(--muted); margin:0 0 24px}
+.grid4{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.grid4{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01)); border:1px solid var(--line); border-radius:var(--radius); padding:18px; min-width:0}
+.card .big{font-size:26px; font-weight:800; color:var(--acc)}
+.card p{margin:6px 0 0; color:var(--muted); font-size:14px}
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; counter-reset:s}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.steps .card::before{counter-increment:s; content:counter(s); display:grid; place-items:center; width:30px; height:30px; border-radius:8px; background:rgba(200,162,74,.15); color:var(--acc); font-weight:800; margin-bottom:10px}
+.steps b{display:block}
+
+/* form */
+.form-card{background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:clamp(18px,4vw,32px); box-shadow:0 20px 60px rgba(0,0,0,.35)}
+form{display:grid; gap:18px}
+.field label{display:flex; justify-content:space-between; gap:10px; font-weight:600; margin-bottom:6px; font-size:15px}
+.field label small{font-weight:400; color:var(--muted)}
+.req{color:var(--acc)}
+input,textarea{
+  width:100%; font:inherit; color:var(--text); background:var(--bg2); border:1px solid var(--line);
+  border-radius:10px; padding:13px 14px; outline:none; transition:border-color .15s, box-shadow .15s;
+}
+textarea{min-height:120px; resize:vertical}
+input:focus,textarea:focus{border-color:var(--acc); box-shadow:0 0 0 3px rgba(200,162,74,.18)}
+.field.bad input,.field.bad textarea{border-color:var(--danger); box-shadow:0 0 0 3px rgba(239,106,91,.15)}
+.err{display:none; color:var(--danger); font-size:13px; margin-top:6px}
+.field.bad .err{display:block}
+.hint{color:var(--muted); font-size:13px; margin-top:6px}
+.hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+.actions{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+.actions .btn.primary{min-width:220px}
+.spin{width:16px; height:16px; border-radius:50%; border:2px solid rgba(22,18,10,.3); border-top-color:#16120a; animation:sp .7s linear infinite; display:none}
+.sending .spin{display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.alert{display:none; border-radius:12px; padding:14px 16px; border:1px solid; font-size:15px}
+.alert.show{display:block}
+.alert.fail{border-color:rgba(239,106,91,.5); background:rgba(239,106,91,.08)}
+.alert b{display:block; margin-bottom:2px}
+.alert code{background:rgba(255,255,255,.07); padding:1px 6px; border-radius:5px; font-size:13px; word-break:break-word}
+.success{display:none; text-align:center; padding:12px 4px}
+.success.show{display:block}
+.success .ok{width:64px; height:64px; margin:0 auto 14px; display:grid; place-items:center; border-radius:50%; background:rgba(95,207,139,.14); color:var(--ok); font-size:32px}
+.success h3{margin:0 0 6px; font-size:24px}
+.success p{color:var(--muted); max-width:520px; margin:0 auto 18px}
+.success .actions{justify-content:center}
+.closed{display:none; text-align:center; color:var(--muted)}
+footer{padding:36px 0 56px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); margin-top:30px}
+footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="tag" data-cfg="tag">CAHNT</span><span class="name" data-cfg="name">CAHNTAPbI</span></div>
+    <nav class="nav">
+      <a class="hide-m" href="#req">Требования</a>
+      <a class="hide-m" href="#how">Как вступить</a>
+      <a href="#apply">Анкета</a>
+      <a class="discord-link" href="#" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <span class="badge"><i></i>Идёт набор · <span data-cfg="tagBr">[CAHNT]</span></span>
+    <h1 class="name" data-cfg="name">CAHNTAPbI</h1>
+    <p class="lead">Командные полковые бои и вечерние отряды в РБ. Заполни анкету — заявка сразу уйдёт офицерам, а в Discord откроется личный тикет.</p>
+    <div class="cta">
+      <a class="btn primary" href="#apply">Заполнить анкету</a>
+      <a class="btn discord discord-link" href="#" target="_blank" rel="noopener">Зайти в Discord</a>
+    </div>
+    <div class="stats">
+      <div><b>ПРБ / РБ</b><span>Режим</span></div>
+      <div><b>Discord</b><span>Связь</span></div>
+      <div><b>Вечерний</b><span>Прайм-тайм</span></div>
+      <div><b>от 16 лет</b><span>Возраст</span></div>
+    </div>
+  </div>
+
+  <section id="req"><div class="wrap">
+    <h2>Требования</h2>
+    <p class="sub">Минимум, чтобы тебе и отряду было комфортно играть.</p>
+    <div class="grid4">
+      <div class="card"><div class="big">13.0+</div><b>Авиация</b><p>Играем авиацию от БР 13.0.</p></div>
+      <div class="card"><div class="big">11.7+</div><b>Наземка</b><p>Наземная техника от БР 11.7.</p></div>
+      <div class="card"><div class="big">Discord</div><b>Микрофон</b><p>Нужны Discord и рабочий микрофон.</p></div>
+      <div class="card"><div class="big">16+</div><b>Возраст</b><p>Принимаем игроков от 16 лет.</p></div>
+    </div>
+  </div></section>
+
+  <section id="how"><div class="wrap">
+    <h2>Как вступить</h2>
+    <p class="sub">Три коротких шага.</p>
+    <div class="steps">
+      <div class="card"><b>Заполни анкету</b><p>Пять полей ниже, обязательных — три.</p></div>
+      <div class="card"><b>Зайди в Discord</b><p>Заявка отправляется автоматически, бот создаст приватный тикет.</p></div>
+      <div class="card"><b>Дождись ответа</b><p>Офицеры напишут тебе прямо в тикете.</p></div>
+    </div>
+  </div></section>
+
+  <section id="apply"><div class="wrap">
+    <h2>Анкета</h2>
+    <p class="sub">Поля со звёздочкой <span class="req">*</span> обязательны.</p>
+
+    <div class="form-card">
+      <div class="closed" id="closedMsg">Набор сейчас закрыт. Загляни в наш Discord — там все новости.</div>
+
+      <form id="form" novalidate autocomplete="off">
+        <div class="field" data-f="wtNick">
+          <label for="wtNick">Никнейм в War Thunder <span class="req">*</span></label>
+          <input id="wtNick" name="wtNick" maxlength="40" placeholder="Например: Pilot_007" required>
+          <div class="err">Укажи свой игровой ник (от 2 символов).</div>
+        </div>
+
+        <div class="field" data-f="agePrime">
+          <label for="agePrime">Возраст и прайм-тайм (МСК / EET) <span class="req">*</span></label>
+          <input id="agePrime" name="agePrime" maxlength="120" placeholder="Например: 18 лет, 19:00–23:00 МСК" required>
+          <div class="err">Напиши возраст и удобное игровое время.</div>
+        </div>
+
+        <div class="field" data-f="vehicles">
+          <label for="vehicles">Техника и БР для полковых боёв <span class="req">*</span></label>
+          <textarea id="vehicles" name="vehicles" maxlength="600" placeholder="Например: авиация — до 14.3, наземка — до 12.7; любимая техника: …" required></textarea>
+          <div class="err">Опиши технику и БР, на которых играешь (авиация / наземка).</div>
+        </div>
+
+        <div class="field" data-f="discord">
+          <label for="discord">Discord <small>тег / ID или ссылка на профиль</small></label>
+          <input id="discord" name="discord" maxlength="100" placeholder="Например: nickname или discord.com/users/123456789012345678">
+          <div class="hint">Не обязательно, но так бот сразу добавит тебя в тикет.</div>
+          <div class="err">Слишком длинное значение.</div>
+        </div>
+
+        <div class="field" data-f="about">
+          <label for="about">О себе, связь/микрофон и опыт полковых боёв <small>необязательно</small></label>
+          <textarea id="about" name="about" maxlength="800" placeholder="Есть ли микрофон, где играл раньше, сколько часов в неделю…"></textarea>
+        </div>
+
+        <!-- ловушка для ботов: людям не видна -->
+        <div class="hp" aria-hidden="true"><label>Сайт <input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+        <div class="alert fail" id="errBox" role="alert"></div>
+
+        <div class="actions">
+          <button class="btn primary" id="submitBtn" type="submit"><span class="spin" aria-hidden="true"></span><span id="submitLabel">Отправить заявку</span></button>
+          <a class="btn discord discord-link" href="#" target="_blank" rel="noopener">Discord-сервер полка</a>
+          <button class="btn" id="copyBtn" type="button" style="display:none">Скопировать заявку</button>
+        </div>
+      </form>
+
+      <div class="success" id="success" role="status" aria-live="polite">
+        <div class="ok">✔</div>
+        <h3>Заявка отправлена!</h3>
+        <p>Она ушла офицерам, а в Discord откроется приватный тикет <b>ticket-…</b>. Зайди на сервер полка, найди его и дождись ответа. Если тикета нет — пиши офицерам на сервере.</p>
+        <div class="actions">
+          <a class="btn discord discord-link" href="#" target="_blank" rel="noopener">Перейти в Discord</a>
+          <button class="btn" id="againBtn" type="button">Заполнить заново</button>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span class="name" data-cfg="tagBr">[CAHNT]</span> <span class="name" data-cfg="name">CAHNTAPbI</span> · War Thunder</span>
+  <span>Сайт не связан с Gaijin Entertainment.</span>
+</div></footer>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ===================== НАСТРОЙКИ ===================== */
+  const CONFIG = {
+    SQUAD_TAG: 'CAHNT',
+    SQUAD_NAME: 'CAHNTAPbI',                 // регистр сохраняется: маленькая «b»
+    DISCORD_URL: 'https://discord.gg/FYSkPAx9QC',
+    // Webhook канала, который читает бот. Адрес виден всем, кто откроет код сайта.
+    DISCORD_WEBHOOK_URL: 'https://discord.com/api/webhooks/1577084288451616841/DwK0rB7_w6XWMXAkiIhQlNzdJk2dDNbXRJuULl0vNXSTQ482U2Sy-KdedWAlxkzVro6K',
+    CONTENT: 'Новая заявка с сайта',
+    EMBED_TITLE: 'Заявка в полк CAHNT (с сайта)',
+    EMBED_COLOR: 3447003,
+    RECRUITING_OPEN: true,
+    SUBMIT_COOLDOWN_SEC: 60,
+    REQUEST_TIMEOUT_MS: 15000
+  };
+
+  /* Названия полей совпадают с теми, что распознаёт бот. */
+  const LABELS = {
+    wtNick:   '🎮 Ник в War Thunder',
+    agePrime: '🎂 Возраст и прайм-тайм (МСК / EET)',
+    vehicles: '🛠 Техника и БР для полковых боёв',
+    discord:  '💬 Discord',
+    about:    '📝 О себе, связь/микрофон и опыт полковых боёв'
+  };
+  const INLINE = { wtNick: true, agePrime: true, vehicles: false, discord: true, about: false };
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const form = $('#form'), submitBtn = $('#submitBtn'), submitLabel = $('#submitLabel');
+  const errBox = $('#errBox'), success = $('#success'), copyBtn = $('#copyBtn');
+  const COOLDOWN_KEY = 'cahnt_last_submit';
+  let sending = false, lastText = '';
+
+  /* подстановка настроек в страницу */
+  $$('[data-cfg="name"]').forEach(e => e.textContent = CONFIG.SQUAD_NAME);
+  $$('[data-cfg="tag"]').forEach(e => e.textContent = CONFIG.SQUAD_TAG);
+  $$('[data-cfg="tagBr"]').forEach(e => e.textContent = '[' + CONFIG.SQUAD_TAG + ']');
+  $$('.discord-link').forEach(a => a.href = CONFIG.DISCORD_URL);
+  if (!CONFIG.RECRUITING_OPEN) { form.style.display = 'none'; $('#closedMsg').style.display = 'block'; }
+
+  /* ---------- вспомогательное ---------- */
+  // Защита от массовых пингов: после «@» ставим невидимый символ (бот его вычищает).
+  const safe = v => String(v || '').replace(/\r/g, '').replace(/[ \t]+/g, ' ').trim().replace(/@/g, '@​');
+  const clip = (v, n) => v.length > n ? v.slice(0, n - 1) + '…' : v;
+  const val = id => $('#' + id).value;
+
+  function collect() {
+    return {
+      wtNick: val('wtNick'), agePrime: val('agePrime'), vehicles: val('vehicles'),
+      discord: val('discord'), about: val('about')
+    };
+  }
+
+  function validate(d) {
+    const bad = {};
+    if (d.wtNick.trim().length < 2) bad.wtNick = true;
+    if (d.agePrime.trim().length < 3) bad.agePrime = true;
+    if (d.vehicles.trim().length < 3) bad.vehicles = true;
+    if (d.discord.trim().length > 100) bad.discord = true;
+    return bad;
+  }
+
+  function markErrors(bad) {
+    $$('.field').forEach(f => f.classList.toggle('bad', !!bad[f.dataset.f]));
+    const first = Object.keys(bad)[0];
+    if (first) { const el = $('#' + first); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => el.focus({ preventScroll: true }), 250); }
+  }
+  $$('input,textarea').forEach(el => el.addEventListener('input', () => el.closest('.field')?.classList.remove('bad')));
+
+  function buildPayload(d) {
+    const fields = [];
+    for (const key of Object.keys(LABELS)) {
+      const v = safe(d[key]);
+      if (!v) continue;                                   // пустые поля не отправляем
+      fields.push({ name: LABELS[key], value: clip(v, 1024), inline: INLINE[key] });
+    }
+    return {
+      content: CONFIG.CONTENT,
+      username: CONFIG.SQUAD_TAG + ' • Сайт',
+      allowed_mentions: { parse: [] },                     // ни одно упоминание не сработает
+      embeds: [{
+        title: CONFIG.EMBED_TITLE,
+        color: CONFIG.EMBED_COLOR,
+        fields,
+        timestamp: new Date().toISOString()
+      }]
+    };
+  }
+
+  function buildText(d) {
+    const lines = [CONFIG.EMBED_TITLE, ''];
+    for (const key of Object.keys(LABELS)) { const v = safe(d[key]); if (v) lines.push(LABELS[key] + ': ' + v); }
+    return lines.join('\n');
+  }
+
+  /* ---------- отправка ---------- */
+  class SendError extends Error { constructor(msg, code) { super(msg); this.code = code; } }
+
+  async function postWebhook(payload) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), CONFIG.REQUEST_TIMEOUT_MS);
+    let res;
+    try {
+      res = await fetch(CONFIG.DISCORD_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctrl.signal
+      });
+    } catch (e) {
+      if (e && e.name === 'AbortError') throw new SendError('Discord не ответил за ' + CONFIG.REQUEST_TIMEOUT_MS / 1000 + ' с. Попробуй ещё раз.', 'timeout');
+      throw new SendError('Нет соединения с Discord (сеть, VPN или блокировщик рекламы мешают запросу).', 'network');
+    } finally { clearTimeout(timer); }
+
+    if (res.ok) return;                                    // 204 No Content / 200 OK
+    let body = null; try { body = await res.json(); } catch (_) {}
+    const reason = body && body.message ? body.message : res.statusText;
+    const dcode = body && body.code ? ' · код Discord ' + body.code : '';
+    let hint;
+    if (res.status === 429) {
+      const wait = Math.ceil((body && body.retry_after) || Number(res.headers.get('retry-after')) || 5);
+      throw new SendError('Слишком много заявок подряд. Повтори через ' + wait + ' с.', 'HTTP 429' + dcode);
+    }
+    if (res.status === 400) hint = 'Discord отклонил формат заявки. Сократи текст и попробуй снова.';
+    else if (res.status === 401 || res.status === 403 || res.status === 404) hint = 'Webhook недействителен или удалён. Сообщи офицерам в Discord.';
+    else if (res.status >= 500) hint = 'Сервер Discord временно недоступен. Попробуй через минуту.';
+    else hint = 'Не удалось отправить заявку.';
+    throw new SendError(hint + ' (' + reason + ')', 'HTTP ' + res.status + dcode);
+  }
+
+  function setSending(on) {
+    sending = on;
+    submitBtn.disabled = on;
+    submitBtn.classList.toggle('sending', on);
+    submitLabel.textContent = on ? 'Отправляем…' : 'Отправить заявку';
+    $$('input,textarea', form).forEach(el => el.readOnly = on);
+  }
+
+  function showError(err) {
+    errBox.innerHTML = '';
+    const b = document.createElement('b'); b.textContent = 'Заявка не отправлена';
+    const p = document.createElement('div'); p.textContent = err.message || 'Неизвестная ошибка.';
+    errBox.append(b, p);
+    if (err.code) { const c = document.createElement('div'); c.append('Код: '); const k = document.createElement('code'); k.textContent = err.code; c.append(k); errBox.append(c); }
+    const t = document.createElement('div'); t.style.marginTop = '6px'; t.textContent = 'Ты можешь скопировать заявку кнопкой ниже и вставить её в наш Discord вручную.';
+    errBox.append(t);
+    errBox.classList.add('show');
+    copyBtn.style.display = '';
+    errBox.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+
+  function cooldownLeft() {
+    try { const t = Number(localStorage.getItem(COOLDOWN_KEY)) || 0; return Math.max(0, Math.ceil((t + CONFIG.SUBMIT_COOLDOWN_SEC * 1000 - Date.now()) / 1000)); }
+    catch (_) { return 0; }
+  }
+
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    if (sending) return;                                   // защита от двойного клика / Enter
+    errBox.classList.remove('show'); copyBtn.style.display = 'none';
+
+    const d = collect();
+    const bad = validate(d);
+    markErrors(bad);
+    if (Object.keys(bad).length) return;
+
+    if ($('#website').value) { showSuccess(); return; }    // бот-ловушка: делаем вид, что всё хорошо
+
+    const left = cooldownLeft();
+    if (left > 0) { showError(new SendError('Заявка уже отправлялась. Подожди ' + left + ' с перед повторной отправкой.', 'cooldown')); return; }
+
+    lastText = buildText(d);
+    setSending(true);
+    try {
+      await postWebhook(buildPayload(d));
+      try { localStorage.setItem(COOLDOWN_KEY, String(Date.now())); } catch (_) {}
+      showSuccess();
+    } catch (e) {
+      showError(e instanceof SendError ? e : new SendError('Непредвиденная ошибка: ' + (e && e.message || e), 'unknown'));
+    } finally { setSending(false); }
+  });
+
+  function showSuccess() {
+    form.style.display = 'none';
+    success.classList.add('show');
+    success.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+
+  $('#againBtn').addEventListener('click', () => {
+    success.classList.remove('show'); form.reset(); form.style.display = '';
+    $$('.field').forEach(f => f.classList.remove('bad'));
+    errBox.classList.remove('show'); copyBtn.style.display = 'none';
+  });
+
+  /* ручной запасной вариант: копирование заявки */
+  copyBtn.addEventListener('click', async () => {
+    const text = lastText || buildText(collect());
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (_) {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.append(ta); ta.select(); try { ok = document.execCommand('copy'); } catch (_) {} ta.remove();
+    }
+    const old = copyBtn.textContent;
+    copyBtn.textContent = ok ? 'Скопировано ✔' : 'Не удалось скопировать';
+    setTimeout(() => copyBtn.textContent = old, 2000);
+  });
+})();
+</script>
+</body>
+</html>
