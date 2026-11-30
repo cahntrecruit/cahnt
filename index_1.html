@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[CAHNT] CAHNTAPbI — набор в полк War Thunder</title>
+<meta name="description" content="CAHNTAPbI [CAHNT] — полк War Thunder. Командные полковые бои, вечерние отряды в РБ и дружное комьюнити.">
+<meta name="theme-color" content="#0a0f1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --bg:#080d19; --bg-2:#0b1224;
+  --glass:rgba(255,255,255,.045); --glass-2:rgba(255,255,255,.075);
+  --stroke:rgba(255,255,255,.09); --stroke-2:rgba(255,255,255,.16);
+  --text:#eaf0fb; --muted:#8e9bb5;
+  --a:#2ee6d6; --a-2:#6f8cff; --a-glow:rgba(46,230,214,.32);
+  --ok:#5df2a4; --err:#ff6b81;
+  --r:20px; --r-sm:12px;
+  --font:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+/* Название полка всегда в исходном регистре: CAHNTAPbI (маленькая «b») */
+[data-cfg="name"]{text-transform:none!important;font-variant:normal!important}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.container{width:min(1140px,100% - 40px);margin-inline:auto}
+section{padding:92px 0;position:relative}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.08}
+h2{font-size:clamp(30px,4.4vw,46px)}
+h3{font-size:20px;letter-spacing:-.01em}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--a);background:rgba(46,230,214,.08);border:1px solid rgba(46,230,214,.22);padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.lead{color:var(--muted);max-width:620px;margin:14px 0 0;font-size:17px}
+.section-head{margin-bottom:40px}
+.grad{background:linear-gradient(95deg,#fff 0%,#9ff7ee 45%,#8fa6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- Фон: ночной ангар + радар ---------- */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(180deg,#080d19 0%,#0a1121 50%,#080d19 100%)}
+.bg .beam{position:absolute;top:-20%;width:34vw;height:120vh;background:linear-gradient(180deg,rgba(111,140,255,.20),transparent 70%);filter:blur(40px);transform:rotate(18deg);opacity:.55}
+.bg .beam.b1{left:6%}
+.bg .beam.b2{right:4%;transform:rotate(-18deg);background:linear-gradient(180deg,rgba(46,230,214,.16),transparent 70%)}
+.bg .glow{position:absolute;border-radius:50%;filter:blur(90px)}
+.bg .g1{width:520px;height:520px;left:-160px;bottom:-120px;background:rgba(111,140,255,.16)}
+.bg .g2{width:460px;height:460px;right:-120px;top:38%;background:rgba(46,230,214,.10)}
+.radar{position:absolute;right:-260px;top:-180px;width:920px;height:920px;border-radius:50%;
+  background:repeating-radial-gradient(circle,transparent 0 69px,rgba(46,230,214,.10) 70px 71px);
+  -webkit-mask-image:radial-gradient(circle,#000 30%,transparent 72%);mask-image:radial-gradient(circle,#000 30%,transparent 72%)}
+.radar::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(46,230,214,.18),rgba(46,230,214,0) 26%,transparent 100%);
+  animation:sweep 9s linear infinite}
+.radar::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(transparent,rgba(46,230,214,.12),transparent);box-shadow:0 0 0 0 transparent}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.bg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:30px 30px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 60%);mask-image:linear-gradient(180deg,#000,transparent 60%)}
+
+/* ---------- Кнопки ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:600;font-size:16px;text-decoration:none;padding:14px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:.22s;color:var(--text);background:none}
+.btn-primary{background:linear-gradient(95deg,var(--a),#5fc7ff);color:#04201e;box-shadow:0 10px 34px -10px var(--a-glow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 44px -10px rgba(46,230,214,.55)}
+.btn-glass{background:var(--glass);border-color:var(--stroke-2);backdrop-filter:blur(10px)}
+.btn-glass:hover{border-color:var(--a);box-shadow:0 0 0 4px rgba(46,230,214,.10)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+
+/* ---------- Стеклянные карточки ---------- */
+.glass{position:relative;background:linear-gradient(180deg,var(--glass-2),var(--glass));border:1px solid var(--stroke);border-radius:var(--r);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 60px -34px rgba(0,0,0,.7);transition:border-color .25s,box-shadow .25s,transform .25s}
+.glass.hover:hover{border-color:rgba(46,230,214,.45);box-shadow:0 0 0 1px rgba(46,230,214,.12),0 0 46px -14px var(--a-glow),0 24px 60px -34px rgba(0,0,0,.7);transform:translateY(-3px)}
+.icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,rgba(46,230,214,.22),rgba(111,140,255,.18));border:1px solid rgba(46,230,214,.28);color:var(--a);margin-bottom:18px}
+.icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Навигация ---------- */
+.nav{position:sticky;top:14px;z-index:60;padding:0 14px}
+.nav-inner{width:min(1040px,100%);margin:14px auto 0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 20px;border-radius:999px;background:rgba(12,19,36,.66);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--stroke)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;letter-spacing:-.01em}
+.tagpill{font-size:12px;font-weight:700;color:#04201e;background:linear-gradient(95deg,var(--a),#5fc7ff);padding:3px 9px;border-radius:999px}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{text-decoration:none;font-size:14.5px;color:var(--muted);padding:8px 14px;border-radius:999px;transition:.2s;font-weight:500}
+.nav-links a:hover{color:var(--text);background:var(--glass)}
+.nav-links a.btn{color:#04201e;padding:9px 18px;font-size:14.5px;margin-left:6px}
+.nav-links a.btn:hover{color:#04201e;background:linear-gradient(95deg,var(--a),#5fc7ff)}
+.burger{display:none;background:var(--glass);border:1px solid var(--stroke-2);color:var(--text);border-radius:999px;width:42px;height:42px;cursor:pointer;font-size:18px}
+
+/* ---------- Hero ---------- */
+.hero{padding:72px 0 64px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.hero-badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:7px 15px;border-radius:999px;border:1px solid var(--stroke-2);background:var(--glass);backdrop-filter:blur(8px)}
+.badge.tag{border-color:rgba(46,230,214,.4);color:var(--a);box-shadow:0 0 28px -10px var(--a-glow)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(93,242,164,.6);animation:pulse 2s infinite}
+.badge.closed .dot{background:var(--err);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(93,242,164,0)}100%{box-shadow:0 0 0 0 rgba(93,242,164,0)}}
+.hero h1{font-size:clamp(46px,9.2vw,116px);font-weight:800;letter-spacing:-.045em;line-height:.95;text-transform:none;word-break:break-word}
+.hero p.sub{font-size:19px;color:#b3bfd6;max-width:560px;margin:26px 0 34px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.rise.d2{animation-delay:.12s}.rise.d3{animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.evening{padding:26px}
+.evening .title{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:18px}
+.evening .title i{width:10px;height:10px;border-radius:50%;background:var(--a);box-shadow:0 0 14px var(--a)}
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.timeline li{display:flex;gap:16px;align-items:flex-start;padding:12px 0;position:relative}
+.timeline li:not(:last-child)::after{content:"";position:absolute;left:13px;top:42px;bottom:-12px;width:1px;background:linear-gradient(var(--stroke-2),transparent)}
+.timeline .n{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--a);border:1px solid rgba(46,230,214,.4);background:rgba(46,230,214,.08)}
+.timeline b{display:block;font-weight:600}
+.timeline span{color:var(--muted);font-size:14px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;padding:6px}
+.stat{padding:18px 22px;position:relative}
+.stat+.stat::before{content:"";position:absolute;left:0;top:20%;bottom:20%;width:1px;background:var(--stroke)}
+.stat small{display:block;color:var(--muted);font-size:13px;margin-bottom:4px}
+.stat strong{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.stat.hl strong{color:var(--a)}
+
+/* ---------- Bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.bento .glass{padding:28px}
+.bento .span-3{grid-column:span 3}
+.bento .span-2{grid-column:span 2}
+.bento p{margin:10px 0 0;color:var(--muted);font-size:15.5px}
+.bento .wide{grid-column:span 4}
+
+/* ---------- Требования ---------- */
+.req-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.req{padding:26px}
+.req small{color:var(--muted);font-size:13px;font-weight:500}
+.req-grid>*,.bento>*,.steps>*,.hero-grid>*,.row-2>*{min-width:0}
+.req .val{font-size:clamp(30px,4.6vw,44px);overflow-wrap:anywhere;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:6px 0 8px;background:linear-gradient(95deg,#fff,var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
+.req p{margin:0;color:var(--muted);font-size:15px}
+
+/* ---------- Блок К/В и видеогайд ---------- */
+.kd-box{padding:22px;border:1px solid var(--stroke);border-radius:var(--r);background:rgba(255,255,255,.03);margin-bottom:20px}
+.kd-title{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin-bottom:4px}
+.kd-title small{font-size:12px;font-weight:700;color:var(--a);padding:3px 10px;border-radius:999px;background:rgba(46,230,214,.08);border:1px solid rgba(46,230,214,.25)}
+.kd-note{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+details.guide{margin-top:18px}
+details.guide summary{display:inline-flex;align-items:center;gap:10px;cursor:pointer;list-style:none;font-size:14.5px;font-weight:600;padding:10px 18px;border-radius:999px;border:1px solid rgba(46,230,214,.35);background:rgba(46,230,214,.07);color:#aef8f1;transition:.2s;user-select:none}
+details.guide summary::-webkit-details-marker{display:none}
+details.guide summary:hover{background:rgba(46,230,214,.14);box-shadow:0 0 24px -8px var(--a-glow)}
+details.guide summary .chev{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;margin-left:2px}
+details.guide[open] summary .chev{transform:rotate(45deg)}
+.guide-body{margin-top:16px;display:grid;gap:18px}
+.video-wrap{border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--stroke-2);background:#000;aspect-ratio:16/9}
+.video-wrap video{width:100%;height:100%;display:block;background:#000}
+.video-err{display:none;margin:0;padding:14px 16px;border-radius:var(--r-sm);border:1px solid rgba(255,212,121,.4);color:#ffd479;font-size:14px;background:rgba(255,212,121,.06)}
+.guide-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:g}
+.guide-steps li{counter-increment:g;display:flex;gap:14px;align-items:flex-start;font-size:15px;color:#c3cde2}
+.guide-steps li::before{content:counter(g);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--a);border:1px solid rgba(46,230,214,.4);background:rgba(46,230,214,.08)}
+.guide-steps b{color:var(--text);font-weight:600}
+
+/* ---------- Шаги ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{padding:28px}
+.step .no{font-size:14px;font-weight:700;color:var(--a);margin-bottom:14px;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(46,230,214,.08);border:1px solid rgba(46,230,214,.25)}
+.step p{margin:10px 0 0;color:var(--muted);font-size:15px}
+
+/* ---------- Форма ---------- */
+.form-wrap{display:grid;grid-template-columns:.78fr 1.22fr;gap:40px;align-items:start}
+.form-aside{position:sticky;top:104px}
+.form-aside ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px;color:var(--muted);font-size:15px}
+.form-aside li{display:flex;gap:12px;align-items:flex-start}
+.form-aside li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;margin-top:9px;background:var(--a);box-shadow:0 0 10px var(--a)}
+form.glass{padding:34px}
+fieldset{border:0;padding:0;margin:0 0 34px;min-width:0}
+legend{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;padding:0 0 16px;margin-bottom:18px;border-bottom:1px solid var(--stroke);width:100%;letter-spacing:-.01em}
+legend small{font-size:12px;font-weight:700;color:var(--a);padding:3px 10px;border-radius:999px;background:rgba(46,230,214,.08);border:1px solid rgba(46,230,214,.25)}
+.field{margin-bottom:20px}
+.field:last-child{margin-bottom:0}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.req-star{color:var(--a)}
+input[type=text],input[type=number],select,textarea{width:100%;background:rgba(5,9,19,.55);border:1px solid var(--stroke-2);color:var(--text);padding:13px 15px;border-radius:var(--r-sm);font:inherit;font-size:15px;transition:.2s;appearance:none;-webkit-appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238e9bb5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;padding-right:40px}
+select option{background:#0d1528;color:var(--text)}
+input::placeholder,textarea::placeholder{color:#5f6c86}
+input:hover,select:hover,textarea:hover{border-color:rgba(255,255,255,.28)}
+input:focus,select:focus,textarea:focus{border-color:var(--a);outline:none;box-shadow:0 0 0 4px rgba(46,230,214,.12)}
+textarea{min-height:104px;resize:vertical}
+.counter{text-align:right;font-size:12px;color:var(--muted);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;padding:9px 17px;border:1px solid var(--stroke-2);border-radius:999px;font-size:14.5px;cursor:pointer;background:rgba(255,255,255,.03);user-select:none;transition:.18s}
+.chip span:hover{border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.06)}
+.chip input:checked + span{border-color:var(--a);background:rgba(46,230,214,.14);color:#aef8f1;box-shadow:0 0 22px -8px var(--a-glow)}
+.chip input:focus-visible + span{outline:2px solid var(--a);outline-offset:2px}
+.radio-list{display:grid;gap:10px}
+.radio-list .chip span{display:block;width:100%;border-radius:var(--r-sm)}
+.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:15px}
+.check input{margin-top:5px;accent-color:var(--a);width:18px;height:18px;flex:none}
+.error{display:none;color:var(--err);font-size:13px;margin-top:6px}
+.field.invalid .error{display:block}
+.field.invalid input[type=text],.field.invalid input[type=number],.field.invalid select,.field.invalid textarea{border-color:var(--err);box-shadow:0 0 0 4px rgba(255,107,129,.10)}
+.field.invalid .chips .chip span{border-color:rgba(255,107,129,.55)}
+.warn{display:none;font-size:13px;color:#ffd479;margin-top:6px}
+.warn.show{display:block}
+.hp{position:absolute!important;left:-9999px;opacity:0;height:0;width:0;overflow:hidden}
+.form-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.form-note{font-size:13px;color:var(--muted);margin:14px 0 0}
+.result{display:none;margin-top:26px;border:1px solid var(--stroke-2);border-radius:var(--r);background:rgba(5,9,19,.6);overflow:hidden}
+.result.show{display:block}
+.result-head{padding:14px 18px;font-weight:600;border-bottom:1px solid var(--stroke)}
+.result-head.ok{color:var(--ok)}
+.result-head.warn-h{color:#ffd479}
+.result-head.bad{color:var(--err)}
+.ticket-steps{padding:20px 20px 6px}
+.ticket-steps a{color:var(--a);text-decoration:underline;text-underline-offset:3px}
+.result details{margin:6px 20px 14px;border:1px solid var(--stroke);border-radius:var(--r-sm);background:rgba(255,255,255,.02)}
+.result summary{cursor:pointer;padding:10px 14px;font-size:14px;color:var(--muted);list-style:none}
+.result summary::-webkit-details-marker{display:none}
+.result summary:hover{color:var(--text)}
+.result pre{margin:0;padding:18px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#c3cde2;max-height:320px;overflow:auto}
+.result-actions{display:flex;gap:12px;flex-wrap:wrap;padding:16px 18px;border-top:1px solid var(--stroke)}
+.result-actions .btn{padding:10px 20px;font-size:15px}
+
+/* ---------- Футер ---------- */
+footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;padding:20px 26px}
+.foot a{color:var(--a);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.legal{margin-top:14px;font-size:12px;opacity:.65;text-align:center}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:rgba(14,22,42,.92);backdrop-filter:blur(12px);border:1px solid var(--a);color:var(--text);padding:12px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:100;font-size:14px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .hero-grid,.form-wrap{grid-template-columns:1fr}
+  .form-aside{position:static}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .bento .span-3,.bento .span-2,.bento .wide{grid-column:span 2}
+  .req-grid,.steps{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3)::before{display:none}
+  .radar{width:640px;height:640px;right:-240px;top:-120px}
+}
+@media (max-width:720px){
+  section{padding:64px 0}
+  .hero{padding-top:44px}
+  .burger{display:block}
+  .nav-inner{position:relative}
+  .nav-links{position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;padding:12px;border-radius:24px;background:rgba(12,19,36,.96);border:1px solid var(--stroke);display:none}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 16px}
+  .nav-links a.btn{margin:6px 0 0;text-align:center}
+  .req-grid,.steps,.row-2,.bento{grid-template-columns:1fr}
+  .bento .span-3,.bento .span-2,.bento .wide{grid-column:auto}
+  form.glass{padding:22px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{padding:14px 16px}
+  .foot{justify-content:center;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal,.rise{opacity:1;transform:none;transition:none;animation:none}
+  .radar::before,.dot{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="beam b1"></div><div class="beam b2"></div>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="radar"></div>
+</div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand"><span class="tagpill">[<span data-cfg="tag">CAHNT</span>]</span><span data-cfg="name">CAHNTAPbI</span></a>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">О полке</a>
+      <a href="#requirements">Требования</a>
+      <a href="#join">Как вступить</a>
+      <a href="#apply" class="btn btn-primary">Анкета</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badges rise">
+          <span class="badge tag">[<span data-cfg="tag">CAHNT</span>]</span>
+          <span class="badge" id="statusPill"><span class="dot"></span><span id="statusText">Набор открыт</span></span>
+        </div>
+        <h1 class="rise d2"><span class="grad" data-cfg="name">CAHNTAPbI</span></h1>
+        <p class="sub rise d3">Командные полковые бои, вечерние отряды в РБ и дружное комьюнити.</p>
+        <div class="cta rise d3">
+          <a href="#apply" class="btn btn-primary">Заполнить анкету</a>
+          <a href="#" class="btn btn-glass" data-discord target="_blank" rel="noopener noreferrer">Зайти в Discord</a>
+        </div>
+      </div>
+
+      <aside class="glass evening rise d3" aria-label="Как проходит вечер">
+        <div class="title"><i></i>Как проходит наш вечер</div>
+        <ol class="timeline">
+          <li><span class="n">1</span><div><b>Сбор в голосовом канале</b><span>Заходим в Discord, настраиваемся на игру.</span></div></li>
+          <li><span class="n">2</span><div><b>Отряды и роли</b><span>Делимся по составам и технике, договариваемся о тактике.</span></div></li>
+          <li><span class="n">3</span><div><b>Полковые бои</b><span>Играем вместе, помогаем друг другу и держим связь.</span></div></li>
+          <li><span class="n">4</span><div><b>Разбор и общение</b><span>Обсуждаем бои, делимся находками, шутим.</span></div></li>
+        </ol>
+      </aside>
+    </div>
+
+    <div class="glass stats rise d3" role="list">
+      <div class="stat" role="listitem"><small>Режим</small><strong data-cfg="modes">ПРБ / РБ</strong></div>
+      <div class="stat" role="listitem"><small>Связь</small><strong data-cfg="comms">Discord</strong></div>
+      <div class="stat" role="listitem"><small>Прайм-тайм</small><strong data-cfg="prime">вечерний</strong></div>
+      <div class="stat hl" role="listitem"><small>Вступление</small><strong>от <span data-cfg="minAge">16</span> лет</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">О полке</span>
+      <h2>Играем вместе — <span class="grad">и получаем удовольствие</span></h2>
+      <p class="lead">Мы собираем людей, которым интереснее победа команды, чем личная статистика. Без давления, но с понятными договорённостями.</p>
+    </div>
+    <div class="bento">
+      <article class="glass hover span-3 reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14c2.5 0 4 1.7 4 4.5"/></svg></div>
+        <h3>Командные полковые бои</h3>
+        <p>Регулярные полковые бои с общей тактикой: авиация и наземка работают в связке, а новички быстро вливаются в состав.</p>
+      </article>
+      <article class="glass hover span-3 reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></div>
+        <h3>Вечерние отряды в РБ</h3>
+        <p>Основной прайм-тайм — вечер. Собираемся отрядами в реалистичных боях и играем в удобном темпе.</p>
+      </article>
+      <article class="glass hover wide reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+        <h3>Живая связь в Discord</h3>
+        <p>В бою общаемся голосом: коротко, по делу и по-дружески. Для остального времени есть текстовые каналы и общий чат.</p>
+      </article>
+      <article class="glass hover span-2 reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Дружное комьюнити</h3>
+        <p>Уважаем друг друга и помогаем новичкам освоиться.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- REQUIREMENTS -->
+<section id="requirements">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Требования</span>
+      <h2>Что нужно, <span class="grad">чтобы вступить</span></h2>
+      <p class="lead">Условия простые. Если всё подходит — смело заполняй анкету.</p>
+    </div>
+    <div class="req-grid">
+      <article class="glass hover req reveal"><small>Авиация</small><div class="val">от <span data-cfg="minAir">13.0</span></div><p>Минимальный БР авиации, с которого принимаем в полк.</p></article>
+      <article class="glass hover req reveal"><small>Наземная техника</small><div class="val">от <span data-cfg="minGround">11.7</span></div><p>Минимальный БР наземной техники для полковых боёв.</p></article>
+      <article class="glass hover req reveal"><small>Связь</small><div class="val">Discord + микрофон</div><p>Рабочий микрофон и Discord обязательны: общаемся голосом в отрядах и полковых боях.</p></article>
+      <article class="glass hover req reveal"><small>Возраст</small><div class="val"><span data-cfg="minAge">16</span>+</div><p>Минимальный возраст кандидата.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section id="join">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Как вступить</span>
+      <h2>Три шага <span class="grad">до первого боя</span></h2>
+    </div>
+    <div class="steps">
+      <article class="glass hover step reveal"><span class="no">01</span><h3>Заполни анкету</h3><p>Расскажи об опыте, технике и удобном времени. Займёт пару минут.</p></article>
+      <article class="glass hover step reveal"><span class="no">02</span><h3>Зайди в Discord</h3><p>Присоединись к серверу, чтобы мы могли быстро с тобой связаться.</p></article>
+      <article class="glass hover step reveal"><span class="no">03</span><h3>Получи ответ</h3><p>Офицеры рассмотрят заявку и напишут тебе. Дальше — приглашение в полк и первый бой.</p></article>
+    </div>
+    <div class="cta reveal" style="margin-top:32px">
+      <a href="#apply" class="btn btn-primary">Заполнить анкету</a>
+      <a href="#" class="btn btn-glass" data-discord target="_blank" rel="noopener noreferrer">Зайти в Discord</a>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section id="apply">
+  <div class="container form-wrap">
+    <div class="form-aside reveal">
+      <span class="kicker">Анкета</span>
+      <h2>Расскажи <span class="grad">о себе</span></h2>
+      <p class="lead">Поля с <span class="req-star">*</span> обязательны. После проверки заявка копируется в буфер обмена, и её нужно вставить в тикет на нашем Discord-сервере.</p>
+      <ul>
+        <li>Только игровые и организационные вопросы</li>
+        <li>Отвечай честно — так проще подобрать роль в полку</li>
+        <li>Не забудь вступить на наш Discord-сервер</li>
+      </ul>
+    </div>
+
+    <form id="applyForm" class="glass" novalidate autocomplete="off">
+      <div class="hp" aria-hidden="true"><label>Не заполняйте <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <fieldset>
+        <legend><small>01</small> Основное</legend>
+        <div class="row-2">
+          <div class="field" data-field="wtNick">
+            <label class="lbl" for="wtNick">Игровой ник в War Thunder <span class="req-star">*</span></label>
+            <input type="text" id="wtNick" name="wtNick" maxlength="40" placeholder="Например: Tanker_01">
+            <div class="error">Укажи игровой ник (2–40 символов).</div>
+          </div>
+          <div class="field" data-field="discordNick">
+            <label class="lbl" for="discordNick">Никнейм в Discord <span class="req-star">*</span></label>
+            <input type="text" id="discordNick" name="discordNick" maxlength="40" placeholder="Например: username">
+            <div class="error">Укажи свой Discord-ник (2–40 символов).</div>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field" data-field="age">
+            <label class="lbl" for="age">Возраст <span class="req-star">*</span></label>
+            <input type="number" id="age" name="age" min="10" max="99" inputmode="numeric" placeholder="Полных лет">
+            <div class="error" id="ageError">Укажи возраст числом.</div>
+          </div>
+          <div class="field" data-field="timezone">
+            <label class="lbl" for="timezone">Часовой пояс <span class="req-star">*</span></label>
+            <select id="timezone" name="timezone"></select>
+            <div class="error">Выбери часовой пояс.</div>
+          </div>
+        </div>
+        <div class="field" data-field="prime">
+          <span class="lbl">Удобный прайм-тайм (по твоему местному времени) <span class="req-star">*</span></span>
+          <div class="chips" id="primeChips"></div>
+          <div class="error">Выбери хотя бы один вариант.</div>
+        </div>
+        <div class="field" data-field="hours">
+          <label class="lbl" for="hours">Сколько часов в неделю готов(а) уделять полку? <span class="req-star">*</span></label>
+          <select id="hours" name="hours"></select>
+          <div class="error">Выбери вариант.</div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><small>02</small> Техника и БР</legend>
+        <div class="field" data-field="classes">
+          <span class="lbl">Классы техники, на которых играешь <span class="req-star">*</span></span>
+          <div class="chips" id="classChips"></div>
+          <div class="error">Выбери хотя бы один класс техники.</div>
+        </div>
+        <div class="field" data-field="nations">
+          <span class="lbl">Основные нации <span class="req-star">*</span></span>
+          <div class="chips" id="nationChips"></div>
+          <div class="error">Выбери хотя бы одну нацию.</div>
+        </div>
+        <div class="row-2">
+          <div class="field" data-field="brAir">
+            <label class="lbl" for="brAir">Максимальный БР авиации <span class="req-star">*</span></label>
+            <select id="brAir" name="brAir"></select>
+            <div class="warn" id="warnAir"></div>
+            <div class="error">Выбери БР авиации (или «Не играю»).</div>
+          </div>
+          <div class="field" data-field="brGround">
+            <label class="lbl" for="brGround">Максимальный БР наземки <span class="req-star">*</span></label>
+            <select id="brGround" name="brGround"></select>
+            <div class="warn" id="warnGround"></div>
+            <div class="error">Выбери БР наземки (или «Не играю»).</div>
+          </div>
+        </div>
+        <div class="kd-box">
+          <div class="kd-title">Статистика К/В <small>РБ</small></div>
+          <p class="kd-note">К/В — фраги на возрождение в реалистичных боях. Можно вводить с точкой или запятой.</p>
+          <div class="row-2">
+            <div class="field" data-field="kdAll">
+              <label class="lbl" for="kdAll">К/В за всё время <span class="req-star" id="kdStar1">*</span></label>
+              <input type="text" id="kdAll" name="kdAll" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="Например: 1.40">
+              <div class="error">Введи число, например 1.40 или 1,40.</div>
+            </div>
+            <div class="field" data-field="kdMonth">
+              <label class="lbl" for="kdMonth">К/В за последний месяц <span class="req-star" id="kdStar2">*</span></label>
+              <input type="text" id="kdMonth" name="kdMonth" inputmode="decimal" maxlength="6" autocomplete="off" placeholder="Например: 1.65">
+              <div class="error">Введи число, например 1.65 или 1,65.</div>
+            </div>
+          </div>
+          <details class="guide" id="kdGuide">
+            <summary><span>Как посмотреть К/В? (видеогайд)</span><i class="chev"></i></summary>
+            <div class="guide-body">
+              <div class="video-wrap" id="kdVideoWrap">
+                <video id="kdVideo" controls preload="metadata" playsinline></video>
+              </div>
+              <p class="video-err" id="kdVideoErr">Видео не загрузилось. Следуй инструкции ниже.</p>
+              <ol class="guide-steps">
+                <li><span>Открой <b>«Профиль игрока»</b> (нажми на свой ник сверху) → вкладка <b>«Статистика»</b> → <b>«Реалистичные бои»</b>.</span></li>
+                <li><span>В выпадающем списке слева выбери нужный режим боёв и посмотри показатель в <b>нижней строке</b> своей статистики. Наведи курсор на значение — появится подсказка с подробностями.</span></li>
+                <li><span>Для статистики за последний месяц поставь галочку <b>«За последний месяц»</b> в правом верхнем углу таблицы.</span></li>
+              </ol>
+            </div>
+          </details>
+        </div>
+        <div class="field" data-field="mainVehicles">
+          <label class="lbl" for="mainVehicles">Основная техника <span class="req-star">*</span></label>
+          <textarea id="mainVehicles" name="mainVehicles" maxlength="500" placeholder="Любимые и лучшие машины, например: Ки-84, Пантера, Су-25…"></textarea>
+          <div class="counter"><span data-count="mainVehicles">0</span>/500</div>
+          <div class="error">Перечисли основную технику (минимум 3 символа).</div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><small>03</small> Опыт и командная игра</legend>
+        <div class="field" data-field="experience">
+          <span class="lbl">Опыт в полковых боях <span class="req-star">*</span></span>
+          <div class="radio-list" id="expList"></div>
+          <div class="error">Выбери вариант.</div>
+        </div>
+        <div class="field" data-field="prevSquads">
+          <label class="lbl" for="prevSquads">Предыдущие полки (если были)</label>
+          <input type="text" id="prevSquads" name="prevSquads" maxlength="120" placeholder="Названия или теги, можно через запятую">
+        </div>
+        <div class="field" data-field="source">
+          <label class="lbl" for="source">Откуда узнал(а) о полке? <span class="req-star">*</span></label>
+          <select id="source" name="source"></select>
+          <div class="error">Выбери вариант.</div>
+        </div>
+        <div class="field" data-field="sourceOther" id="sourceOtherWrap" hidden>
+          <label class="lbl" for="sourceOther">Уточни, откуда <span class="req-star">*</span></label>
+          <input type="text" id="sourceOther" name="sourceOther" maxlength="100">
+          <div class="error">Уточни источник.</div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><small>04</small> Связь и готовность</legend>
+        <div class="field" data-field="mic">
+          <span class="lbl">Есть исправный микрофон? <span class="req-star">*</span></span>
+          <div class="chips" id="micChips"></div>
+          <div class="error">Выбери вариант.</div>
+        </div>
+        <div class="field" data-field="voice">
+          <span class="lbl">Готов(а) заходить в голосовой канал Discord на полковые бои? <span class="req-star">*</span></span>
+          <div class="chips" id="voiceChips"></div>
+          <div class="error">Выбери вариант.</div>
+        </div>
+        <div class="field" data-field="team">
+          <label class="check"><input type="checkbox" id="team" name="team"><span>Готов(а) играть в команде, слушать командира и выполнять свою роль в бою <span class="req-star">*</span></span></label>
+          <div class="error">Подтверди готовность к командной игре.</div>
+        </div>
+        <div class="field" data-field="about">
+          <label class="lbl" for="about">Пару слов о себе (необязательно)</label>
+          <textarea id="about" name="about" maxlength="600" placeholder="Чем занимаешься в игре, что ищешь в полку, любимые режимы…"></textarea>
+          <div class="counter"><span data-count="about">0</span>/600</div>
+        </div>
+        <div class="field" data-field="rulesOk">
+          <label class="check"><input type="checkbox" id="rulesOk" name="rulesOk"><span>Ознакомлюсь с правилами на Discord-сервере полка и буду их соблюдать <span class="req-star">*</span></span></label>
+          <div class="error">Подтверди согласие с правилами Discord-сервера.</div>
+        </div>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="submitBtn">Скопировать заявку</button>
+        <a href="#" class="btn btn-glass" data-discord target="_blank" rel="noopener noreferrer">Открыть Discord</a>
+      </div>
+      <p class="form-note" id="formNote">Мы проверим анкету и сразу скопируем заявку в буфер обмена. Затем создай тикет на Discord-сервере полка и вставь её туда.</p>
+
+      <div class="result" id="result" role="status" aria-live="polite">
+        <div class="result-head" id="resultHead"></div>
+        <ol class="guide-steps ticket-steps">
+          <li><span id="step1Text">Заявка уже скопирована в буфер обмена.</span></li>
+          <li><span>Перейди на Discord-сервер полка (<a href="#" data-discord data-discord-text target="_blank" rel="noopener noreferrer">discord.gg/FYSkPAx9QC</a>) и нажми кнопку <b>Ticket Tool</b> для создания тикета.</span></li>
+          <li><span>Вставь скопированный текст (<b>Ctrl+V</b>) в открывшийся канал-тикет и дождись ответа.</span></li>
+        </ol>
+        <details id="resultDetails">
+          <summary>Показать текст заявки</summary>
+          <pre id="resultText"></pre>
+        </details>
+        <div class="result-actions">
+          <button type="button" class="btn btn-glass" id="copyBtn2">Скопировать ещё раз</button>
+          <a href="#" class="btn btn-primary" data-discord target="_blank" rel="noopener noreferrer">Перейти в Discord</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="glass foot">
+      <div>© <span id="year"></span> [<span data-cfg="tag">CAHNT</span>] <span data-cfg="name">CAHNTAPbI</span> · полк War Thunder</div>
+      <div><a href="#" data-discord target="_blank" rel="noopener noreferrer">Discord</a> · <a href="#apply">Анкета</a></div>
+    </div>
+    <p class="legal">Неофициальный сайт игрового полка. War Thunder — торговая марка Gaijin Entertainment.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   КОНФИГ ПОЛКА — меняйте значения здесь
+   ===================================================================== */
+const CONFIG = {
+  SQUAD_TAG:  'CAHNT',
+  SQUAD_NAME: 'CAHNTAPbI',   // регистр важен: маленькая латинская «b» в конце
+  MODES: 'ПРБ / РБ',         // режимы игры (полоска на главном экране)
+  PRIME_TIME: 'вечерний',    // прайм-тайм полка
+  COMMS: 'Discord',          // основная связь
+  DISCORD_URL: 'https://discord.gg/FYSkPAx9QC',
+
+  // Заявки принимает бот Ticket Tool: сайт копирует текст заявки, а игрок вставляет его в тикет на сервере.
+  // DISCORD_WEBHOOK_URL — необязательно. Если указать URL вебхука, копия каждой заявки дополнительно
+  // уйдёт Embed-карточкой в отдельный лог-канал («Настройки канала → Интеграции → Вебхуки → Копировать URL»).
+  // Пустая строка '' — сайт не отправляет никаких запросов в Discord.
+  DISCORD_WEBHOOK_URL: '',
+
+  RECRUITING_OPEN: true,     // false — показать, что набор закрыт, и заблокировать форму
+  MIN_AGE: 16,               // минимальный возраст (жёсткая проверка в анкете)
+  MIN_BR_AIR: '13.0',        // минимальный БР авиации (карточка + предупреждение в анкете)
+  MIN_BR_GROUND: '11.7',     // минимальный БР наземной техники
+  // Видеогайд «Как посмотреть К/В»: имя файла рядом с index.html или полная ссылка (https://…).
+  // Пустая строка '' — видео скрыто, остаётся только текстовая инструкция.
+  KD_GUIDE_VIDEO: 'video_1.mp4',
+  KD_REQUIRED: true,         // true — К/В обязательны, false — можно оставить пустыми
+  KD_MAX: 30,                // верхняя граница допустимого К/В (защита от опечаток)
+
+  // Сетки БР для селектов анкеты (сверху вниз). Значения «ниже …» тоже считаются ниже минимума.
+  BR_AIR_LIST:    ['15.0','14.7','14.3','14.0','13.7','13.3','13.0','12.7','12.3','12.0','ниже 12.0'],
+  BR_GROUND_LIST: ['13.3','13.0','12.7','12.3','12.0','11.7','11.3','11.0','ниже 11.0'],
+
+  EMBED_COLOR: 0x2EE6D6,     // цвет полоски Embed-карточки
+  SUBMIT_COOLDOWN_SEC: 60    // пауза между дублями в вебхук (если он включён)
+};
+
+/* Справочники для анкеты */
+const OPTIONS = {
+  timezones: ['UTC−8 (Лос-Анджелес)','UTC−6','UTC−5 (Нью-Йорк)','UTC−3 (Бразилиа)','UTC±0 (Лондон)','UTC+1 (Берлин / Варшава)','UTC+2 (Киев / Рига / Хельсинки)','UTC+3 (Москва / Стамбул)','UTC+4','UTC+5','UTC+6','UTC+7','UTC+8','UTC+9 (Токио)','UTC+10','UTC+12 (Окленд)'],
+  prime: ['Утро (06–12)','День (12–18)','Вечер (18–00)','Ночь (00–06)'],
+  hours: ['до 3 часов','3–7 часов','7–15 часов','15+ часов'],
+  classes: ['Истребители','Штурмовики и бомбардировщики','Танки (наземка)','Вертолёты','Флот'],
+  nations: ['СССР','США','Германия','Великобритания','Япония','Китай','Италия','Франция','Швеция','Израиль'],
+  experience: ['Нет, полковые бои — впервые','Немного (до 50 боёв)','Есть опыт (50–500 боёв)','Большой опыт (500+ боёв)'],
+  source: ['Discord-сервер','YouTube / TikTok','От друга / знакомого','Реклама / форум / сайт','Поиск полков в игре','Другое'],
+  mic: ['Да, есть','Нет'],
+  voice: ['Да, всегда','Да, по возможности','Пока нет']
+};
+const GROUND_CLASSES = ['Танки (наземка)'];
+const AIR_CLASSES = ['Истребители','Штурмовики и бомбардировщики','Вертолёты'];
+
+/* ===================================================================== */
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+/* ---------- Подстановка конфига ---------- */
+function applyConfig(){
+  const map = {
+    tag: CONFIG.SQUAD_TAG, name: CONFIG.SQUAD_NAME,
+    modes: CONFIG.MODES, prime: CONFIG.PRIME_TIME, comms: CONFIG.COMMS,
+    minAir: CONFIG.MIN_BR_AIR, minGround: CONFIG.MIN_BR_GROUND, minAge: CONFIG.MIN_AGE
+  };
+  $$('[data-cfg]').forEach(e => { const v = map[e.dataset.cfg]; if(v !== undefined) e.textContent = v; });
+  $$('[data-discord]').forEach(a => a.href = CONFIG.DISCORD_URL);
+  $$('[data-discord-text]').forEach(a => a.textContent = CONFIG.DISCORD_URL.replace(/^https?:\/\//, ''));
+  $('#year').textContent = new Date().getFullYear();
+  document.title = `[${CONFIG.SQUAD_TAG}] ${CONFIG.SQUAD_NAME} — набор в полк War Thunder`;
+  $('#age').min = CONFIG.MIN_AGE;
+
+  if(!CONFIG.RECRUITING_OPEN){
+    $('#statusPill').classList.add('closed');
+    $('#statusText').textContent = 'Набор закрыт';
+    $$('#applyForm input, #applyForm select, #applyForm textarea, #applyForm button').forEach(el => el.disabled = true);
+    $('#formNote').textContent = 'Набор в полк временно закрыт. Следи за новостями в нашем Discord.';
+  }
+}
+
+/* ---------- Построение полей ---------- */
+function fillSelect(sel, placeholder, items){
+  sel.innerHTML = '';
+  sel.append(new Option(placeholder, ''));
+  items.forEach(i => sel.append(new Option(i, i)));
+}
+function buildChips(container, name, items, type){
+  container.innerHTML = items.map((t, i) => {
+    const id = `${name}_${i}`;
+    return `<label class="chip"><input type="${type}" name="${name}" id="${id}" value="${t}"><span>${t}</span></label>`;
+  }).join('');
+}
+function buildForm(){
+  fillSelect($('#timezone'), 'Выбери часовой пояс…', OPTIONS.timezones);
+  fillSelect($('#hours'), 'Выбери вариант…', OPTIONS.hours);
+  fillSelect($('#source'), 'Выбери вариант…', OPTIONS.source);
+  [['#brAir', CONFIG.BR_AIR_LIST], ['#brGround', CONFIG.BR_GROUND_LIST]].forEach(([id, list]) => {
+    const sel = $(id);
+    sel.innerHTML = '';
+    sel.append(new Option('Выбери БР…',''));
+    sel.append(new Option('Не играю этим классом','none'));
+    list.forEach(b => sel.append(new Option(b, b)));
+  });
+  buildChips($('#primeChips'),'prime',OPTIONS.prime,'checkbox');
+  buildChips($('#classChips'),'classes',OPTIONS.classes,'checkbox');
+  buildChips($('#nationChips'),'nations',OPTIONS.nations,'checkbox');
+  buildChips($('#micChips'),'mic',OPTIONS.mic,'radio');
+  buildChips($('#voiceChips'),'voice',OPTIONS.voice,'radio');
+  buildChips($('#expList'),'experience',OPTIONS.experience,'radio');
+}
+
+/* ---------- Сбор данных ---------- */
+function checked(name){ return $$(`input[name="${name}"]:checked`).map(i => i.value); }
+function getData(){
+  const f = $('#applyForm');
+  const v = n => (f.elements[n]?.value || '').trim();
+  const src = v('source');
+  return {
+    wtNick: v('wtNick'),
+    discordNick: v('discordNick'),
+    age: v('age'),
+    timezone: v('timezone'),
+    prime: checked('prime'),
+    hours: v('hours'),
+    classes: checked('classes'),
+    nations: checked('nations'),
+    brAir: v('brAir'),
+    brGround: v('brGround'),
+    kdAll: v('kdAll'),
+    kdMonth: v('kdMonth'),
+    mainVehicles: v('mainVehicles'),
+    experience: checked('experience')[0] || '',
+    prevSquads: v('prevSquads'),
+    source: src === 'Другое' && v('sourceOther') ? `Другое: ${v('sourceOther')}` : src,
+    mic: checked('mic')[0] || '',
+    voice: checked('voice')[0] || '',
+    about: v('about')
+  };
+}
+const brLabel = b => b === 'none' ? 'Не играю' : (b || '—');
+const list = a => a.length ? a.join(', ') : '—';
+/* К/В: принимаем «1.4» и «1,40», приводим к виду 1.40 */
+function parseKd(raw){
+  const v = String(raw || '').trim().replace(',', '.');
+  if(!/^\d{1,2}(\.\d{1,3})?$/.test(v)) return NaN;
+  const n = parseFloat(v);
+  return (n > 0 && n <= CONFIG.KD_MAX) ? n : NaN;
+}
+const kdFmt = raw => { const n = parseKd(raw); return isNaN(n) ? '—' : n.toFixed(2); };
+
+/* ---------- Валидация ---------- */
+function setInvalid(key, on, msg){
+  const el = $(`[data-field="${key}"]`);
+  if(!el) return;
+  el.classList.toggle('invalid', on);
+  if(on && msg){ const e = $('.error', el); if(e) e.textContent = msg; }
+}
+function validate(){
+  const d = getData();
+  const f = $('#applyForm');
+  const errors = [];
+  const check = (key, bad, msg) => { setInvalid(key, bad, msg); if(bad) errors.push(key); };
+
+  check('wtNick', d.wtNick.length < 2);
+  check('discordNick', d.discordNick.length < 2);
+
+  const age = parseInt(d.age, 10);
+  if(!d.age || isNaN(age) || age < 10 || age > 99) check('age', true, 'Укажи возраст числом (10–99).');
+  else if(age < CONFIG.MIN_AGE) check('age', true, `Минимальный возраст для вступления — ${CONFIG.MIN_AGE} лет.`);
+  else check('age', false);
+
+  check('timezone', !d.timezone);
+  check('prime', d.prime.length === 0);
+  check('hours', !d.hours);
+  check('classes', d.classes.length === 0);
+  check('nations', d.nations.length === 0);
+  check('brAir', !d.brAir);
+  check('brGround', !d.brGround);
+  const kdBad = raw => raw ? isNaN(parseKd(raw)) : CONFIG.KD_REQUIRED;
+  check('kdAll', kdBad(d.kdAll));
+  check('kdMonth', kdBad(d.kdMonth));
+  check('mainVehicles', d.mainVehicles.length < 3);
+  check('experience', !d.experience);
+  check('source', !d.source);
+  check('sourceOther', f.elements.source.value === 'Другое' && f.elements.sourceOther.value.trim().length < 2);
+  check('mic', !d.mic);
+  check('voice', !d.voice);
+  check('team', !f.elements.team.checked);
+  check('rulesOk', !f.elements.rulesOk.checked);
+
+  return { ok: errors.length === 0, errors, data: d };
+}
+
+/* ---------- Формирование текста / Embed ---------- */
+const safe = s => String(s).replace(/@/g, '@​');          // защита от @everyone / @here
+const cut  = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+
+function buildText(d){
+  const lines = [
+    `📋 **ЗАЯВКА В ПОЛК [${CONFIG.SQUAD_TAG}] ${CONFIG.SQUAD_NAME}**`,
+    '',
+    '**👤 Кандидат**',
+    `• Ник в War Thunder: ${d.wtNick}`,
+    `• Discord: ${d.discordNick}`,
+    `• Возраст: ${d.age}`,
+    `• Часовой пояс: ${d.timezone}`,
+    `• Прайм-тайм: ${list(d.prime)}`,
+    `• Часов в неделю: ${d.hours}`,
+    '',
+    '**🎮 Техника и статистика**',
+    `• Классы техники: ${list(d.classes)}`,
+    `• Нации: ${list(d.nations)}`,
+    `• Макс. БР авиации: ${brLabel(d.brAir)}`,
+    `• Макс. БР наземки: ${brLabel(d.brGround)}`,
+    `• К/В за всё время (РБ): ${kdFmt(d.kdAll)}`,
+    `• К/В за последний месяц (РБ): ${kdFmt(d.kdMonth)}`,
+    `• Основная техника: ${d.mainVehicles}`,
+    '',
+    '**🏁 Опыт**',
+    `• Опыт в полковых боях: ${d.experience}`,
+    `• Прошлые полки: ${d.prevSquads || '—'}`,
+    `• Откуда узнал(а) о полке: ${d.source}`,
+    '',
+    '**🎙 Связь**',
+    `• Микрофон: ${d.mic}`,
+    `• Голосовая связь на боях: ${d.voice}`,
+    `• Готов(а) к командной игре: Да`,
+    `• Согласен(на) с правилами Discord-сервера: Да`,
+    '',
+    `**📝 О себе:** ${d.about || '—'}`
+  ];
+  return safe(lines.join('\n'));      // защита от случайных @everyone / @here при вставке в тикет
+}
+
+function buildEmbed(d){
+  const F = (name, value, inline=false) => ({ name: cut(name,256), value: cut(safe(value) || '—', 1024), inline });
+  return {
+    title: cut(`Новая заявка: ${safe(d.wtNick)}`, 256),
+    description: `Заявка в полк **[${CONFIG.SQUAD_TAG}] ${CONFIG.SQUAD_NAME}**`,
+    color: CONFIG.EMBED_COLOR,
+    fields: [
+      F('🎮 Ник в War Thunder', d.wtNick, true),
+      F('💬 Discord', d.discordNick, true),
+      F('🎂 Возраст', d.age, true),
+      F('🕐 Часовой пояс', d.timezone, true),
+      F('⏰ Прайм-тайм', list(d.prime), true),
+      F('📆 Часов в неделю', d.hours, true),
+      F('🛩 Классы техники', list(d.classes)),
+      F('🌍 Нации', list(d.nations)),
+      F('📈 Макс. БР авиации', brLabel(d.brAir), true),
+      F('📈 Макс. БР наземки', brLabel(d.brGround), true),
+      F('🎯 К/В за всё время (РБ)', kdFmt(d.kdAll), true),
+      F('🎯 К/В за последний месяц (РБ)', kdFmt(d.kdMonth), true),
+      F('🛠 Основная техника', d.mainVehicles),
+      F('🏁 Опыт в полковых боях', d.experience, true),
+      F('📜 Прошлые полки', d.prevSquads || '—', true),
+      F('📣 Откуда узнал(а)', d.source, true),
+      F('🎙 Микрофон', d.mic, true),
+      F('🔊 Голосовая связь', d.voice, true),
+      F('📝 О себе', d.about || '—')
+    ],
+    footer: { text: `[${CONFIG.SQUAD_TAG}] ${CONFIG.SQUAD_NAME} • Анкета с сайта` },
+    timestamp: new Date().toISOString()
+  };
+}
+
+async function sendWebhook(d){
+  const res = await fetch(CONFIG.DISCORD_WEBHOOK_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      username: `${CONFIG.SQUAD_TAG} • Набор`,
+      allowed_mentions: { parse: [] },
+      embeds: [buildEmbed(d)]
+    })
+  });
+  if(!res.ok) throw new Error('HTTP ' + res.status);
+}
+
+/* ---------- Копирование ---------- */
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('show'), 2400);
+}
+async function copyText(text){
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  }catch(e){}
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try{ ok = document.execCommand('copy'); }catch(e){}
+  ta.remove();
+  return ok;
+}
+/* ---------- UI результата ---------- */
+let lastText = '';
+function selectText(el){
+  const r = document.createRange(); r.selectNodeContents(el);
+  const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+}
+function showResult(copied, text){
+  lastText = text;
+  const head = $('#resultHead');
+  head.className = 'result-head ' + (copied ? 'ok' : 'warn-h');
+  head.textContent = copied ? '✔ Заявка скопирована' : '⚠ Не удалось скопировать автоматически';
+  $('#step1Text').textContent = copied
+    ? 'Заявка уже скопирована в буфер обмена.'
+    : 'Браузер не разрешил доступ к буферу обмена: нажми «Скопировать ещё раз» или выдели текст заявки ниже и нажми Ctrl+C.';
+  const pre = $('#resultText');
+  pre.textContent = text;
+  $('#resultDetails').open = !copied;
+  if(!copied) selectText(pre);
+  const r = $('#result');
+  r.classList.add('show');
+  r.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function focusFirstError(errors){
+  const first = $(`[data-field="${errors[0]}"]`);
+  if(!first) return;
+  first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const input = $('input:not([type=checkbox]):not([type=radio]), select, textarea', first) || $('input', first);
+  if(input) setTimeout(() => input.focus({ preventScroll: true }), 350);
+}
+
+/* ---------- Антиспам ---------- */
+function cooldownLeft(){
+  try{
+    const last = parseInt(localStorage.getItem('cahnt_last_submit') || '0', 10);
+    return Math.max(0, Math.ceil((last + CONFIG.SUBMIT_COOLDOWN_SEC * 1000 - Date.now()) / 1000));
+  }catch(e){ return 0; }
+}
+function markSubmitted(){ try{ localStorage.setItem('cahnt_last_submit', String(Date.now())); }catch(e){} }
+
+/* ---------- Подготовка заявки для Ticket Tool ---------- */
+async function onSubmit(e){
+  e.preventDefault();
+  if(!CONFIG.RECRUITING_OPEN) return;
+  if($('#applyForm').elements.website.value) return;        // honeypot
+
+  const { ok, data, errors } = validate();
+  if(!ok){ focusFirstError(errors); toast('Проверь обязательные поля анкеты'); return; }
+
+  const text = buildText(data);
+  const copied = await copyText(text);                     // сразу по клику, пока действует «жест пользователя»
+  showResult(copied, text);
+  toast(copied ? 'Заявка скопирована ✔' : 'Скопируй текст заявки вручную');
+
+  mirrorToWebhook(data);                                    // необязательная копия в лог-канал
+}
+async function mirrorToWebhook(data){
+  if(!(CONFIG.DISCORD_WEBHOOK_URL || '').trim()) return;    // вебхук не задан — запросов нет
+  if(cooldownLeft() > 0) return;
+  try{ await sendWebhook(data); markSubmitted(); }
+  catch(err){ console.warn('Webhook (лог-канал) недоступен:', err); }
+}
+
+/* ---------- Динамика формы ---------- */
+function updateSourceOther(){
+  const show = $('#source').value === 'Другое';
+  $('#sourceOtherWrap').hidden = !show;
+}
+function updateBrWarn(){
+  const check = (sel, warnSel, min) => {
+    const v = $(sel).value, w = $(warnSel);
+    const low = v && v !== 'none' && (v.startsWith('ниже') || parseFloat(v) < parseFloat(min));
+    w.textContent = low ? `Ниже минимального БР полка (${min}) — заявку всё равно можно отправить.` : '';
+    w.classList.toggle('show', !!low);
+  };
+  check('#brAir', '#warnAir', CONFIG.MIN_BR_AIR);
+  check('#brGround', '#warnGround', CONFIG.MIN_BR_GROUND);
+}
+function initKd(){
+  // обязательность (звёздочки)
+  ['#kdStar1','#kdStar2'].forEach(id => { $(id).style.display = CONFIG.KD_REQUIRED ? '' : 'none'; });
+  // нормализация ввода: 1,4 → 1.40 при уходе из поля
+  ['#kdAll','#kdMonth'].forEach(id => {
+    const el = $(id);
+    el.addEventListener('blur', () => { const n = parseKd(el.value); if(!isNaN(n)) el.value = n.toFixed(2); });
+  });
+  // видеогайд
+  const guide = $('#kdGuide'), video = $('#kdVideo');
+  if(!CONFIG.KD_GUIDE_VIDEO){ $('#kdVideoWrap').hidden = true; return; }
+  video.src = CONFIG.KD_GUIDE_VIDEO;
+  video.addEventListener('error', () => { $('#kdVideoWrap').hidden = true; $('#kdVideoErr').style.display = 'block'; });
+  guide.addEventListener('toggle', () => { if(!guide.open) video.pause(); });
+}
+function bindEvents(){
+  $('#applyForm').addEventListener('submit', onSubmit);
+  $('#copyBtn2').addEventListener('click', async () => {
+    if(await copyText(lastText)){ toast('Заявка скопирована ✔'); }
+    else { $('#resultDetails').open = true; selectText($('#resultText')); toast('Выдели текст и нажми Ctrl+C'); }
+  });
+  $('#source').addEventListener('change', updateSourceOther);
+  $('#brAir').addEventListener('change', updateBrWarn);
+  initKd();
+  $('#brGround').addEventListener('change', updateBrWarn);
+
+  // Счётчики символов
+  $$('textarea').forEach(t => t.addEventListener('input', () => {
+    const c = $(`[data-count="${t.id}"]`); if(c) c.textContent = t.value.length;
+  }));
+  // Снятие ошибки при правке
+  $$('[data-field]').forEach(f => {
+    f.addEventListener('input', () => f.classList.remove('invalid'));
+    f.addEventListener('change', () => f.classList.remove('invalid'));
+  });
+
+  // Мобильное меню
+  const burger = $('#burger'), nav = $('#navLinks');
+  burger.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  $$('#navLinks a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
+
+  // Появление блоков при прокрутке
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    }), { threshold: .12 });
+    $$('.reveal').forEach(el => io.observe(el));
+  } else {
+    $$('.reveal').forEach(el => el.classList.add('in'));
+  }
+}
+
+applyConfig();
+buildForm();
+bindEvents();
+</script>
+</body>
+</html>
